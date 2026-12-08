@@ -2,6 +2,7 @@
 // games/index.json(게임 목록) → 게임별 묶음 색인 → 시트 PNG + 아틀라스 JSON.
 // 두 형식을 읽는다: boomhill(기본), bnb(모든 그림에 아틀라스가 있고 묶음이 assets/ 아래에 있다).
 // 게임에 models{base, categories} 가 있으면 3D 분류도 옆 목록에 싣는다. 모델 보기는 viewer/model.js(모듈)를 처음 고를 때 부른다.
+// 게임에 sounds{base, categories} 가 있으면 소리 분류(배경음, 환경음, 효과음)도 싣는다. 소리는 MP3 를 <audio> 로 듣는다.
 // window.BOOMHILL_VIEWER_EXT 가 있으면 그 확장의 훅(loadGame, filter, decorateCell, detailExtras, onKey, ready)을 부른다.
 (function () {
   'use strict';
@@ -12,7 +13,7 @@
   const state = {
     site: null, game: null, group: null, assets: [], shown: [], rendered: 0,
     filter: '', selected: null, indexCache: new Map(), atlasCache: new Map(), player: null,
-    kind: 'image', view: null, modelIndex: new Map(),
+    kind: 'image', view: null, modelIndex: new Map(), audio: null,
   };
 
   // ── 공통 ──────────────────────────────────────────────────────────────
@@ -84,11 +85,22 @@
     return state.indexCache.get(key);
   }
   function stopModel() { if (state.view) { state.view.unmount(); state.view = null; } }
+  // ── 소리 ──────────────────────────────────────────────────────────────
+  const soundCat = (game, gid) => (game.sounds && game.sounds.categories.find((c) => c.id === gid)) || null;
+  const soundUrl = (game, rel) => new URL(rel, new URL(game.sounds.base, location.href)).href;
+  async function soundList(game, gid) {
+    const key = game.id + '/' + gid;
+    if (!state.indexCache.has(key)) state.indexCache.set(key, getJSON(soundUrl(game, soundCat(game, gid).list)));
+    return state.indexCache.get(key);
+  }
+  function stopSound() { if (state.audio) { state.audio.pause(); state.audio = null; } }
+  const secs = (s) => (s >= 60 ? Math.floor(s / 60) + '분 ' + Math.round(s % 60) + '초' : (s < 10 ? Number(s).toFixed(1) : Math.round(s)) + '초');
   // 묶음이나 게임을 옮기면 앞에서 고른 자산의 상세(멈춘 3D 화면 포함)를 처음 안내로 되돌린다
   const detailHint = $('detail').innerHTML;
   function clearDetail() {
     stopPlayer();
     stopModel();
+    stopSound();
     state.selected = null;
     $('detail').classList.remove('open', 'wide');
     $('detail').innerHTML = detailHint;
@@ -200,11 +212,14 @@
       if (ext() && ext().loadGame) await ext().loadGame(game);
       const link = (g) => h('a', { class: 'group', href: '#/g/' + enc(game.id) + '/' + enc(g.id), 'data-id': g.id },
         h('span', { text: g.title || g.id }), h('span', { class: 'n', text: fmt(g.count) }));
-      $('groups').replaceChildren(...(game.models ? [h('p', { class: 'groups-head', text: '2D 그림' })] : []), ...game.groups.map(link),
-        ...(game.models ? [h('p', { class: 'groups-head', text: '3D 모델' }), ...game.models.categories.map(link)] : []));
+      const heads = !!(game.models || game.sounds);
+      $('groups').replaceChildren(...(heads ? [h('p', { class: 'groups-head', text: '2D 그림' })] : []), ...game.groups.map(link),
+        ...(game.models ? [h('p', { class: 'groups-head', text: '3D 모델' }), ...game.models.categories.map(link)] : []),
+        ...(game.sounds ? [h('p', { class: 'groups-head', text: '소리' }), ...game.sounds.categories.map(link)] : []));
     }
     const mcat = modelCat(game, gid);
-    const target = mcat || game.groups.find((g) => g.id === gid) || game.groups[0];
+    const scat = soundCat(game, gid);
+    const target = mcat || scat || game.groups.find((g) => g.id === gid) || game.groups[0];
     if (state.group !== target.id) {
       state.group = target.id;
       clearDetail();
@@ -212,13 +227,13 @@
       $('grid').replaceChildren(h('p', { class: 'empty-msg', text: '목록을 읽는 중…' }));
       let list;
       try {
-        list = mcat ? (await modelList(game, target.id)).items : (await groupIndex(game, target.id)).assets;
+        list = mcat ? (await modelList(game, target.id)).items : scat ? (await soundList(game, target.id)).items : (await groupIndex(game, target.id)).assets;
       } catch (e) {
         if (state.group === target.id) $('grid').replaceChildren(h('p', { class: 'empty-msg', text: '목록을 읽지 못했습니다: ' + e.message }));
         return;
       }
       if (state.group !== target.id) return;
-      state.kind = mcat ? 'model' : 'image';
+      state.kind = mcat ? 'model' : scat ? 'sound' : 'image';
       document.body.dataset.kind = state.kind;
       state.assets = list;
       applyFilter();
@@ -243,7 +258,7 @@
     state.rendered = 0;
     $('grid').replaceChildren();
     $('count').textContent = fmt(state.shown.length) + ' / ' + fmt(state.assets.length);
-    if (!state.shown.length) $('grid').append(h('p', { class: 'empty-msg', text: state.kind === 'model' ? '조건에 맞는 모델이 없습니다.' : '조건에 맞는 그림이 없습니다.' }));
+    if (!state.shown.length) $('grid').append(h('p', { class: 'empty-msg', text: { model: '조건에 맞는 모델이 없습니다.', sound: '조건에 맞는 소리가 없습니다.' }[state.kind] || '조건에 맞는 그림이 없습니다.' }));
     renderMore();
   }
 
@@ -254,6 +269,7 @@
     for (let i = state.rendered; i < end; i++) {
       const a = state.shown[i];
       if (state.kind === 'model') { frag.append(modelCell(g, a, i)); continue; }
+      if (state.kind === 'sound') { frag.append(soundCell(g, a, i)); continue; }
       const thumb = h('div', { class: 'thumb checker' }, framePreview(g, state.group, a, 92));
       const cell = h('button', { type: 'button', class: 'cell', 'data-i': i, 'aria-selected': state.selected && state.selected.id === a.id ? 'true' : 'false', title: a.name || a.id },
         thumb, h('span', { class: 'nm', text: (a.name || a.id).split('/').pop() }),
@@ -278,6 +294,17 @@
     return cell;
   }
 
+  // 소리 한 칸: 누르면 고르고 바로 듣는다(오른쪽 상세의 재생기)
+  function soundCell(g, a, i) {
+    const cell = h('button', { type: 'button', class: 'cell snd-cell', 'data-i': i, 'aria-selected': state.selected && state.selected.id === a.id ? 'true' : 'false', title: a.name },
+      h('div', { class: 'thumb snd-thumb' }, h('span', { class: 'glyph', 'aria-hidden': 'true', text: '♪' })),
+      h('span', { class: 'nm', text: a.name }),
+      h('span', { class: 'badges' }, a.seconds != null ? h('span', { class: 'badge', text: secs(a.seconds) }) : null));
+    cell.addEventListener('click', () => select(a, true));
+    if (ext() && ext().decorateCell) ext().decorateCell(cell, g, a);
+    return cell;
+  }
+
   new IntersectionObserver((entries) => {
     if (entries.some((e) => e.isIntersecting) && state.rendered < state.shown.length) renderMore();
   }, { rootMargin: '600px' }).observe($('sentinel'));
@@ -292,8 +319,10 @@
     if (cell) { cell.setAttribute('aria-selected', 'true'); cell.scrollIntoView({ block: 'nearest' }); }
     if (push) setHash(g.id, gid, a.id, true);
     stopPlayer();
+    stopSound();
     if (state.kind === 'model') return renderModel(g, gid, a);
     stopModel();
+    if (state.kind === 'sound') return renderSound(g, gid, a);
     const d = $('detail');
     d.replaceChildren(h('p', { class: 'hint', text: '읽는 중…' }));
     let at;
@@ -438,6 +467,38 @@
   }
   function stopPlayer() { if (state.player) { clearTimeout(state.player); state.player = null; } }
 
+  // 소리 상세: 재생기(고르면 바로 재생), 반복, 정보, 내려받기
+  function renderSound(g, gid, a) {
+    const d = $('detail');
+    const cat = soundCat(g, gid);
+    const src = soundUrl(g, a.file);
+    const audio = h('audio', { controls: true, preload: 'auto', src, class: 'snd-audio' });
+    audio.loop = cat && cat.id !== 'snd_sfx';   // 배경음, 환경음은 이어서 들어 보게
+    state.audio = audio;
+    const loop = h('label', { class: 'snd-loop' }, h('input', { type: 'checkbox', checked: audio.loop ? true : null }), ' 반복');
+    loop.firstChild.addEventListener('change', (e) => { audio.loop = e.target.checked; });
+    const close = h('button', { type: 'button', class: 'ghost close', 'aria-label': '상세 닫기', text: '닫기' });
+    close.addEventListener('click', () => { stopSound(); d.classList.remove('open'); });
+    const dl = h('dl', { class: 'kv' },
+      h('dt', { text: 'id' }), h('dd', { text: a.id }),
+      h('dt', { text: '분류' }), h('dd', { text: cat ? cat.title : gid }),
+      a.seconds != null ? [h('dt', { text: '길이' }), h('dd', { text: secs(a.seconds) })] : null,
+      h('dt', { text: '파일' }), h('dd', { text: 'MP3, ' + (a.channels === 1 ? '모노' : '스테레오') + ', 128kbps, ' + mb(a.bytes || 0) }));
+    const links = h('div', { class: 'row' },
+      h('a', { href: src, download: a.id + '.mp3', class: 'file', text: 'MP3 내려받기' }),
+      h('button', { type: 'button', class: 'ghost', text: '주소 복사', onclick: () => navigator.clipboard && navigator.clipboard.writeText(location.href) }));
+    const extra = ext() && ext().detailExtras ? ext().detailExtras(g, gid, a, () => select(a, false)) : [];
+    d.replaceChildren(...[
+      h('div', { class: 'detail-head' }, h('div', {}, h('h3', { text: a.name }), h('p', { class: 'sub', text: cat ? cat.title : '' })), close),
+      ...(extra.top || []),
+      h('div', { class: 'stage snd-stage' }, h('span', { class: 'snd-big', 'aria-hidden': 'true', text: '♪' })),
+      h('div', { class: 'row' }, audio), h('div', { class: 'row' }, loop),
+      dl, links,
+      ...(extra.bottom || [])].filter(Boolean));
+    d.classList.add('open');
+    audio.play().catch(() => { /* 브라우저가 자동 재생을 막으면 재생 단추를 누르면 된다 */ });
+  }
+
   // 3D 상세: 무대, 도구 줄, 동작 줄, 정보, 내려받기. 넓게 보기는 목록 위를 덮는다.
   async function renderModel(g, gid, a) {
     const d = $('detail');
@@ -512,6 +573,7 @@
     } else if (e.key === 'Escape') {
       stopPlayer();
       stopModel();
+      stopSound();
       $('detail').classList.remove('open', 'wide');
     } else if (ext() && ext().onKey) {
       ext().onKey(e);
@@ -528,7 +590,7 @@
       return;
     }
     // 확장이 쓰는 손잡이(상태, 다시 걸러 그리기, 그림 고르기)
-    window.__viewer = { state, h, applyFilter, select: (a) => select(a, true), modelUrl };
+    window.__viewer = { state, h, applyFilter, select: (a) => select(a, true), modelUrl, soundUrl };
     if (ext() && ext().ready) ext().ready(window.__viewer);
     window.addEventListener('hashchange', route);
     route();

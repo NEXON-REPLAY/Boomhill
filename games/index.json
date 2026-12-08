@@ -152,42 +152,42 @@
      "files": {
       "3d_accessory": [
        {
-        "bytes": 8035938,
+        "bytes": 8035995,
         "count": 528,
         "name": "bnb-mobile-3d-accessory.zip"
        }
       ],
       "3d_character": [
        {
-        "bytes": 11223097,
+        "bytes": 11223154,
         "count": 11,
         "name": "bnb-mobile-3d-character.zip"
        }
       ],
       "3d_costume": [
        {
-        "bytes": 51952832,
+        "bytes": 51952889,
         "count": 221,
         "name": "bnb-mobile-3d-costume.zip"
        }
       ],
       "3d_monster": [
        {
-        "bytes": 3692930,
+        "bytes": 3692987,
         "count": 40,
         "name": "bnb-mobile-3d-monster.zip"
        }
       ],
       "3d_pet": [
        {
-        "bytes": 755350,
+        "bytes": 755407,
         "count": 10,
         "name": "bnb-mobile-3d-pet.zip"
        }
       ],
       "3d_vehicle": [
        {
-        "bytes": 1111917,
+        "bytes": 1111974,
         "count": 10,
         "name": "bnb-mobile-3d-vehicle.zip"
        }
@@ -295,49 +295,49 @@
      "files": {
       "3d_character": [
        {
-        "bytes": 180618671,
+        "bytes": 187612598,
         "count": 164,
         "name": "bubblefighter-3d-character.zip"
        }
       ],
       "3d_item": [
        {
-        "bytes": 13984726,
+        "bytes": 14619868,
         "count": 431,
         "name": "bubblefighter-3d-item.zip"
        }
       ],
       "3d_map": [
        {
-        "bytes": 416058591,
+        "bytes": 457688708,
         "count": 130,
         "name": "bubblefighter-3d-map.zip"
        }
       ],
       "3d_npc": [
        {
-        "bytes": 2070129,
+        "bytes": 2169068,
         "count": 11,
         "name": "bubblefighter-3d-npc.zip"
        }
       ],
       "3d_prop": [
        {
-        "bytes": 1715143,
+        "bytes": 1933148,
         "count": 17,
         "name": "bubblefighter-3d-prop.zip"
        }
       ],
       "3d_scene": [
        {
-        "bytes": 54896150,
+        "bytes": 60036248,
         "count": 21,
         "name": "bubblefighter-3d-scene.zip"
        }
       ],
       "3d_weapon": [
        {
-        "bytes": 60376028,
+        "bytes": 67077264,
         "count": 976,
         "name": "bubblefighter-3d-weapon.zip"
        }
@@ -345,7 +345,7 @@
      }
     },
     "totals": {
-     "bytes": 272904354,
+     "bytes": 280904474,
      "models": 1750
     }
    },
@@ -433,7 +433,7 @@
      "files": {
       "3d_all": [
        {
-        "bytes": 19760957,
+        "bytes": 19761014,
         "count": 629,
         "name": "bubblefighter-adventure-3d-all.zip"
        }
@@ -565,35 +565,35 @@
      "files": {
       "3d_airmobile": [
        {
-        "bytes": 3752229,
+        "bytes": 4201268,
         "count": 27,
         "name": "airrider-3d-airmobile.zip"
        }
       ],
       "3d_boss": [
        {
-        "bytes": 1209311,
+        "bytes": 1356698,
         "count": 3,
         "name": "airrider-3d-boss.zip"
        }
       ],
       "3d_character": [
        {
-        "bytes": 8592446,
+        "bytes": 8939364,
         "count": 27,
         "name": "airrider-3d-character.zip"
        }
       ],
       "3d_model": [
        {
-        "bytes": 124799872,
+        "bytes": 146604017,
         "count": 643,
         "name": "airrider-3d-model.zip"
        }
       ],
       "3d_track": [
        {
-        "bytes": 176618254,
+        "bytes": 219485665,
         "count": 28,
         "name": "airrider-3d-track.zip"
        }
@@ -601,7 +601,7 @@
      }
     },
     "totals": {
-     "bytes": 68961102,
+     "bytes": 69976783,
      "models": 728
     }
    },
