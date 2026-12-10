@@ -18,8 +18,8 @@
      "title": "캐릭터"
     },
     {
-     "count": 9116,
-     "frames": 134189,
+     "count": 9092,
+     "frames": 134085,
      "id": "030_avatar",
      "title": "아바타, 이모션"
     },
@@ -59,9 +59,9 @@
    "title": "크레이지아케이드",
    "title_en": "Crazy Arcade (BnB)",
    "totals": {
-    "assets": 18085,
-    "bytes": 176377639,
-    "frames": 182382
+    "assets": 18061,
+    "bytes": 176315765,
+    "frames": 182278
    },
    "repo": {
     "name": "Boomhill-BnB",
@@ -75,8 +75,8 @@
    "format": "boomhill",
    "groups": [
     {
-     "count": 2198,
-     "frames": 2198,
+     "count": 2196,
+     "frames": 2196,
      "id": "010_ui",
      "title": "UI"
     },
@@ -202,9 +202,9 @@
    "title": "크레이지아케이드 BnB M",
    "title_en": "Crazy Arcade BnB M",
    "totals": {
-    "assets": 5572,
-    "bytes": 131127672,
-    "frames": 5572
+    "assets": 5570,
+    "bytes": 131119749,
+    "frames": 5570
    },
    "repo": {
     "name": "Boomhill-BnBM",
@@ -218,14 +218,14 @@
    "format": "boomhill",
    "groups": [
     {
-     "count": 2300,
-     "frames": 6024,
+     "count": 2299,
+     "frames": 6023,
      "id": "010_ui",
      "title": "UI"
     },
     {
-     "count": 1795,
-     "frames": 2968,
+     "count": 1794,
+     "frames": 2967,
      "id": "020_ingame",
      "title": "인게임 HUD, 조준, 아이템"
     },
@@ -248,13 +248,13 @@
     "base": "../Boomhill-BubbleFighter/3d/",
     "categories": [
      {
-      "count": 164,
+      "count": 157,
       "dir": "010_character",
       "id": "3d_character",
       "title": "캐릭터"
      },
      {
-      "count": 976,
+      "count": 963,
       "dir": "020_weapon",
       "id": "3d_weapon",
       "title": "무기"
@@ -272,7 +272,7 @@
       "title": "NPC, 몬스터"
      },
      {
-      "count": 17,
+      "count": 16,
       "dir": "050_prop",
       "id": "3d_prop",
       "title": "기타 오브젝트"
@@ -295,8 +295,8 @@
      "files": {
       "3d_character": [
        {
-        "bytes": 187612598,
-        "count": 164,
+        "bytes": 171050208,
+        "count": 157,
         "name": "bubblefighter-3d-character.zip"
        }
       ],
@@ -323,8 +323,8 @@
       ],
       "3d_prop": [
        {
-        "bytes": 1933148,
-        "count": 17,
+        "bytes": 1625213,
+        "count": 16,
         "name": "bubblefighter-3d-prop.zip"
        }
       ],
@@ -337,24 +337,24 @@
       ],
       "3d_weapon": [
        {
-        "bytes": 67077264,
-        "count": 976,
+        "bytes": 64465285,
+        "count": 963,
         "name": "bubblefighter-3d-weapon.zip"
        }
       ]
      }
     },
     "totals": {
-     "bytes": 280904474,
-     "models": 1750
+     "bytes": 265812379,
+     "models": 1729
     }
    },
    "title": "버블파이터",
    "title_en": "BubbleFighter",
    "totals": {
-    "assets": 7040,
-    "bytes": 165145770,
-    "frames": 13198
+    "assets": 7038,
+    "bytes": 165140857,
+    "frames": 13196
    },
    "repo": {
     "name": "Boomhill-BubbleFighter",
@@ -512,14 +512,14 @@
      "title": "마이룸"
     },
     {
-     "count": 582,
-     "frames": 582,
+     "count": 581,
+     "frames": 581,
      "id": "090_card",
      "title": "수집 카드, 상점, 로딩"
     },
     {
-     "count": 147,
-     "frames": 147,
+     "count": 146,
+     "frames": 146,
      "id": "100_etc",
      "title": "기타"
     }
@@ -554,7 +554,7 @@
       "title": "보스"
      },
      {
-      "count": 643,
+      "count": 642,
       "dir": "050_model",
       "id": "3d_model",
       "title": "부품, 기타 모델"
@@ -586,8 +586,8 @@
       ],
       "3d_model": [
        {
-        "bytes": 146604017,
-        "count": 643,
+        "bytes": 124793205,
+        "count": 642,
         "name": "airrider-3d-model.zip"
        }
       ],
@@ -601,16 +601,16 @@
      }
     },
     "totals": {
-     "bytes": 69976783,
-     "models": 728
+     "bytes": 69083419,
+     "models": 727
     }
    },
    "title": "에어라이더",
    "title_en": "AirRider",
    "totals": {
-    "assets": 3425,
-    "bytes": 63307823,
-    "frames": 3425
+    "assets": 3423,
+    "bytes": 63296763,
+    "frames": 3423
    },
    "repo": {
     "name": "Boomhill-AirRider",
