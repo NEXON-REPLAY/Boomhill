@@ -47,12 +47,20 @@
 |---|---|
 | `frames[].x, y, w, h` | 시트 안 프레임 사각형 |
 | `frames[].origin` | 프레임 기준점 `{x, y}`(원본이 기록한 값 그대로. 게임마다 쓰임이 다를 수 있다) |
+| `frames[].center` | 그릴 때 맞추는 점 `{x, y}`(BnB). 여러 프레임이나 여러 레이어를 화면의 한 점에 이 값으로 맞춰 그린다 |
 | `frames[].empty` | `true` 면 그림이 없는 빈 프레임(BnB) |
 | `frames[].role` | 프레임 쓰임 표시(BnB, 없을 수 있다) |
 | `animations[]` | `name`, `frames`(프레임 `index` 재생 순서), `frame_ms`(단계별 지연), `loop`. 원본에 지연 정보가 없으면 비어 있다 |
 
 버블파이터의 여러 프레임 그림은 원본 시트를 그대로 싣고 원본 스프라이트 정의의 사각형을 옮겼다(버튼의 보통, 올림, 누름 상태 등).
 크레이지아케이드(`bnb` 형식)는 별도 생성기가 프레임을 새 시트로 모은 것이며 필드 이름이 같다.
+
+`animations[].frames` 는 프레임 목록의 위치가 아니라 `frames[].index` 값이다. 빠진 index 가 있는 아틀라스가 있으므로 index 로 찾는다.
+
+크레이지아케이드 캐릭터(`Character__<코드>-<동작>…`)는 한 동작이 부위 레이어 파일 여러 개로 나뉜다.
+이름 끝의 `_A`, `_B`, `_C` 는 얼굴, 몸, 머리 부위이고(없는 동작도 있다), 부위마다 `LayerStatic`(고정 색)과 `LayerAdjust`(팀 색을 입히는 부분)가 있다.
+한 프레임은 있는 파일을 A, B, C 순서로, 부위 안에서는 Static 다음 Adjust 순서로, 각 프레임의 `center` 를 같은 점에 맞춰 겹쳐 그린다.
+레이어끼리는 프레임을 `index` 로 짝짓고, 그 index 가 없는 파일은 건너뛴다.
 
 ## 매니페스트 `2d/manifest.json`, `3d/manifest.json`(게임 저장소) (`boomhill-open-assets/manifest/v1`)
 

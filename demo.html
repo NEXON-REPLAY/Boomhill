@@ -44,20 +44,43 @@ const sheet = new Image();
 sheet.src = base + atlas.sheet.file;
 await sheet.decode();
 
+// 재생 순서는 프레임 목록의 위치가 아니라 frames[].index 를 가리킨다
+const byIndex = new Map(atlas.frames.map((f) =&gt; [f.index, f]));
 const anim = atlas.animations[0];        // 재생 순서와 지연
 let step = 0;
 function draw() {
-  const f = atlas.frames[anim.frames[step]];
+  const f = byIndex.get(anim.frames[step]);
   ctx.clearRect(0, 0, cv.width, cv.height);
   ctx.imageSmoothingEnabled = false;     // 픽셀 그림은 보간하지 않는다
   // 기준점(center)을 화면의 한 점(ax, ay)에 맞춘다
-  ctx.drawImage(sheet, f.x, f.y, f.w, f.h,
+  if (f) ctx.drawImage(sheet, f.x, f.y, f.w, f.h,
     (ax - f.center.x) * scale, (ay - f.center.y) * scale, f.w * scale, f.h * scale);
   setTimeout(draw, anim.frame_ms[step]); // 원본 지연대로
   step = (step + 1) % anim.frames.length;
 }
 draw();</code></pre>
   </div>
+  <h2>크레이지아케이드 캐릭터: 부위 레이어 겹치기</h2>
+  <p>크레이지아케이드 캐릭터는 한 동작이 여러 파일로 나뉘어 있습니다. 이름 끝의 <code>_A</code>, <code>_B</code>, <code>_C</code> 는 얼굴, 몸, 머리 부위이고,
+  부위마다 <code>LayerStatic</code>(고정 색)과 <code>LayerAdjust</code>(팀 색을 입히는 부분)가 있습니다. 동작에 따라 없는 파일도 있습니다.
+  한 프레임을 그릴 때는 있는 파일을 A, B, C 순서로, 부위 안에서는 Static 다음 Adjust 순서로 같은 기준점에 겹쳐 그립니다.
+  파일마다 빠진 프레임이 있을 수 있으니 프레임은 <code>index</code> 로 짝짓고, 그 index 가 없는 파일은 건너뜁니다. 위 예시의 캐릭터 세 개가 이 방법으로 그린 것입니다.</p>
+<pre><code>// 예: Character__C06-SlideRide 의 파일들
+const order = ['A', 'B', 'C'].flatMap((s) =&gt; [s + 'LayerStatic', s + 'LayerAdjust']);
+const layers = [];                       // 있는 파일만, 그리는 순서대로
+for (const suffix of order) {
+  const atlas = await fetch(base + stem + '_' + suffix + '.json').then((r) =&gt; r.ok ? r.json() : null);
+  if (!atlas) continue;
+  const sheet = new Image(); sheet.src = base + atlas.sheet.file; await sheet.decode();
+  layers.push({ sheet, byIndex: new Map(atlas.frames.map((f) =&gt; [f.index, f])) });
+}
+function drawFrame(index) {
+  for (const L of layers) {
+    const f = L.byIndex.get(index);
+    if (!f || f.empty) continue;
+    ctx.drawImage(L.sheet, f.x, f.y, f.w, f.h, ax - f.center.x, ay - f.center.y, f.w, f.h);
+  }
+}</code></pre>
   <p>Phaser, PixiJS, Unity, Godot 에서 쓰는 법과 파일 형식은 <a href="guide.html">자료 안내</a>에 있습니다.</p>
 </main>
 <footer class="foot"><span>이용 조건은 <a href="terms.html#license">LICENSE</a> 와 <a href="terms.html#notice">NOTICE</a> 를 따릅니다.</span></footer>
@@ -71,9 +94,9 @@ draw();</code></pre>
   const bnb = (site.games || []).find((g) => g.id === 'bnb') || {};
   const base = bnb.base || 'games/bnb/2d/';
   const PICKS = [
-    ['020_bomber', 'Character__C00-BlinkSmall_ALayerAdjust', '캐릭터 눈 깜빡임'],
-    ['020_bomber', 'Character__C06-SlideRide_ALayerAdjust', '캐릭터 미끄러지기'],
-    ['020_bomber', 'Character__C10-Throw_ALayerStatic', '캐릭터 던지기'],
+    ['020_bomber', 'Character__C00-BlinkSmall', '캐릭터 눈 깜빡임', true],
+    ['020_bomber', 'Character__C06-SlideRide', '캐릭터 미끄러지기', true],
+    ['020_bomber', 'Character__C10-Throw', '캐릭터 던지기', true],
     ['060_effect', 'Bomb__Bomb00', '물풍선'],
     ['060_effect', 'Bomb__BombExplosion011', '물풍선 터짐'],
     ['070_monster', 'Monster__BM00_walking_left', '몬스터 걷기'],
@@ -85,18 +108,38 @@ draw();</code></pre>
   const picks = document.getElementById('picks');
   let timer = 0, run = 0;
 
+  const groupIndex = {};
+  const listOf = async (dir) => (groupIndex[dir] ||= getJSON(dir + 'index.json').then((j) => (j.assets || []).map((a) => a.id)).catch(() => []));
+  // 캐릭터: 같은 동작의 부위 레이어(_A, _B, _C 와 Static, Adjust)를 그리는 순서대로 고른다
+  const LAYER_RE = /^(?:_([ABC]))?Layer(Static|Adjust)$/;
+  async function layerIds(dir, stem) {
+    const ids = (await listOf(dir)).filter((id) => id.startsWith(stem) && LAYER_RE.test(id.slice(stem.length)));
+    const key = (id) => { const m = id.slice(stem.length).match(LAYER_RE); return ' ABC'.indexOf(m[1] || ' ') * 2 + (m[2] === 'Adjust' ? 1 : 0); };
+    return ids.sort((a, b) => key(a) - key(b));
+  }
+  async function loadLayer(dir, id) {
+    const atlas = await getJSON(dir + id + '.json');
+    const sheet = new Image(); sheet.src = dir + atlas.sheet.file; await sheet.decode();
+    return { atlas, sheet, byIndex: new Map(atlas.frames.map((f) => [f.index, f])) };
+  }
+
   async function show(k) {
     const my = ++run; clearTimeout(timer);
     [...picks.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
-    const [grp, id, label] = PICKS[k];
+    const [grp, id, label, layered] = PICKS[k];
     const dir = base + grp + '/';
-    const atlas = await getJSON(dir + id + '.json');
-    const sheet = new Image(); sheet.src = dir + atlas.sheet.file; await sheet.decode();
+    const ids = layered ? await layerIds(dir, id) : [id];
+    if (!ids.length) throw new Error(id + ' 없음');
+    const layers = await Promise.all(ids.map((x) => loadLayer(dir, x)));
     if (my !== run) return;
-    const fr = atlas.frames;
-    const anim = (atlas.animations || [])[0] || { frames: fr.map((_, i) => i), frame_ms: fr.map(() => 150) };
-    const used = anim.frames.map((i) => fr[i]);
+    // 재생 순서: 첫 동작 이름을 가진 레이어의 것을 쓴다
+    const withAnim = layers.find((L) => (L.atlas.animations || []).length);
+    const first = layers[0].atlas.frames;
+    const anim = withAnim ? withAnim.atlas.animations[0] : { frames: first.map((f) => f.index), frame_ms: first.map(() => 150) };
     const c = (f) => f.center || { x: 0, y: 0 };
+    const used = [];
+    for (const i of anim.frames) for (const L of layers) { const f = L.byIndex.get(i); if (f && !f.empty) used.push(f); }
+    if (!used.length) throw new Error(id + ' 프레임 없음');
     // 모든 프레임을 기준점에 맞췄을 때의 테두리
     const x0 = Math.min(...used.map((f) => -c(f).x)), x1 = Math.max(...used.map((f) => f.w - c(f).x));
     const y0 = Math.min(...used.map((f) => -c(f).y)), y1 = Math.max(...used.map((f) => f.h - c(f).y));
@@ -105,13 +148,18 @@ draw();</code></pre>
     const ax = -x0, ay = -y0;
     let step = 0;
     const total = anim.frame_ms.reduce((s, v) => s + v, 0);
-    info.textContent = label + ': ' + atlas.name + ', 프레임 ' + anim.frames.length + '장, 한 바퀴 ' + (total / 1000).toFixed(2) + '초(원본 지연)';
+    const name = layered ? id.replace(/^Character__/, 'Character/') + ' (레이어 ' + layers.length + '장)' : layers[0].atlas.name;
+    info.textContent = label + ': ' + name + ', 프레임 ' + anim.frames.length + '장, 한 바퀴 ' + (total / 1000).toFixed(2) + '초(원본 지연)';
     const draw = () => {
       if (my !== run) return;
-      const f = fr[anim.frames[step]];
+      const i = anim.frames[step];
       ctx.clearRect(0, 0, cv.width, cv.height);
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(sheet, f.x, f.y, f.w, f.h, (ax - c(f).x) * scale, (ay - c(f).y) * scale, f.w * scale, f.h * scale);
+      for (const L of layers) {
+        const f = L.byIndex.get(i);
+        if (!f || f.empty) continue;
+        ctx.drawImage(L.sheet, f.x, f.y, f.w, f.h, (ax - c(f).x) * scale, (ay - c(f).y) * scale, f.w * scale, f.h * scale);
+      }
       timer = setTimeout(draw, anim.frame_ms[step] || 150);
       step = (step + 1) % anim.frames.length;
     };

@@ -76,18 +76,30 @@ sheet.src = base + atlas.sheet.file;
 await sheet.decode();
 const ctx = document.querySelector('canvas').getContext('2d');
 ctx.imageSmoothingEnabled = false;            // 픽셀 그림은 보간하지 않는다
+const byIndex = new Map(atlas.frames.map((f) => [f.index, f]));   // 재생 순서는 frames[].index 를 가리킨다
 const anim = atlas.animations[0];
 let step = 0;
 (function draw() {
-  const f = atlas.frames[anim.frames[step]];
+  const f = byIndex.get(anim.frames[step]);
   ctx.clearRect(0, 0, 256, 256);
-  ctx.drawImage(sheet, f.x, f.y, f.w, f.h, 0, 0, f.w * 2, f.h * 2);
+  if (f) ctx.drawImage(sheet, f.x, f.y, f.w, f.h, 0, 0, f.w * 2, f.h * 2);
   setTimeout(draw, anim.frame_ms[step]);       // 원본 지연대로
   step = (step + 1) % anim.frames.length;
 })();
 ```
 
 움직이는 예는 [기술 예시](../demo.html)에서 바로 볼 수 있습니다.
+
+### 크레이지아케이드 캐릭터(부위 레이어)
+
+크레이지아케이드 캐릭터는 한 동작이 여러 파일로 나뉘어 있습니다(예: `Character__C06-SlideRide_ALayerStatic`).
+
+- 이름 끝의 `_A`, `_B`, `_C` 는 얼굴, 몸, 머리 부위입니다. 부위 표시가 없는 동작도 있습니다.
+- 부위마다 `LayerStatic`(고정 색)과 `LayerAdjust`(팀 색을 입히는 부분)가 있습니다. 동작에 따라 없는 파일도 있습니다.
+- 한 프레임은 있는 파일을 A, B, C 순서로, 부위 안에서는 Static 다음 Adjust 순서로 겹쳐 그립니다. 모두 같은 화면 점에 각 프레임의 `center` 를 맞춥니다.
+- 파일마다 빠진 프레임이 있을 수 있습니다. 프레임은 `index` 로 짝짓고, 그 index 가 없는 파일은 건너뜁니다.
+
+겹쳐 그리는 예는 [기술 예시](../demo.html)에 있습니다.
 
 ### Phaser, PixiJS
 
