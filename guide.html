@@ -61,6 +61,8 @@ let step = 0;
 <p>크레이지아케이드 캐릭터는 한 동작이 여러 파일로 나뉘어 있습니다(예: <code>Character__C06-SlideRide_ALayerStatic</code>).</p>
 <ul><li>이름 끝의 <code>_A</code>, <code>_B</code>, <code>_C</code> 는 얼굴, 몸, 머리 부위입니다. 부위 표시가 없는 동작도 있습니다.</li><li>부위마다 <code>LayerStatic</code>(고정 색)과 <code>LayerAdjust</code>(팀 색을 입히는 부분)가 있습니다. 동작에 따라 없는 파일도 있습니다.</li><li>한 프레임은 있는 파일을 A, B, C 순서로, 부위 안에서는 Static 다음 Adjust 순서로 겹쳐 그립니다. 모두 같은 화면 점에 각 프레임의 <code>center</code> 를 맞춥니다.</li><li>파일마다 빠진 프레임이 있을 수 있습니다. 프레임은 <code>index</code> 로 짝짓고, 그 index 가 없는 파일은 건너뜁니다.</li></ul>
 <p>겹쳐 그리는 예는 <a href="demo.html">기술 예시</a>에 있습니다.</p>
+<h3 id="샘플-키트-크레이지아케이드">샘플 키트(크레이지아케이드)</h3>
+<p><a href="sample-kit/README.md">샘플 키트</a>는 크레이지아케이드 물풍선 게임 한 판을 만들 만큼의 그림을 골라, 칸 기준으로 바로 그릴 수 있게 정리한 것입니다. 캐릭터 4종(부위 레이어를 이미 겹친 시트), 바닥과 블록 타일, 물풍선, 물줄기, 갇힘 물방울, 아이템 4종과 로더(<code>kit.js</code>), 그림 정보와 게임 수치(<code>kit.json</code>)가 들어 있습니다. <a href="sample-kit/preview.html">미리보기</a>에서 모든 그림을 볼 수 있습니다. 이용 조건은 다른 자료와 같습니다.</p>
 <h3 id="phaser-pixijs">Phaser, PixiJS</h3>
 <p>두 엔진이 읽는 'JSON Hash' 아틀라스로 바꾸면 그대로 씁니다.</p>
 <pre data-lang="js"><code>function toJsonHash(atlas) {
