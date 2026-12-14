@@ -19,11 +19,11 @@
 
 | 게임 | 저장소 | 사이트(뷰어로 보기) | 2D 그림 | 3D 모델 |
 |---|---|---|---:|---:|
-| 크레이지아케이드 | [Boomhill-BnB](https://github.com/NEXON-REPLAY/Boomhill-BnB) | [nexon-replay.github.io/Boomhill-BnB/](https://nexon-replay.github.io/Boomhill-BnB/) | 18,009 | - |
+| 크레이지아케이드 | [Boomhill-BnB](https://github.com/NEXON-REPLAY/Boomhill-BnB) | [nexon-replay.github.io/Boomhill-BnB/](https://nexon-replay.github.io/Boomhill-BnB/) | 17,993 | - |
 | 크레이지아케이드 BnB M | [Boomhill-BnBM](https://github.com/NEXON-REPLAY/Boomhill-BnBM) | [nexon-replay.github.io/Boomhill-BnBM/](https://nexon-replay.github.io/Boomhill-BnBM/) | 5,445 | 820 |
-| 버블파이터 | [Boomhill-BubbleFighter](https://github.com/NEXON-REPLAY/Boomhill-BubbleFighter) | [nexon-replay.github.io/Boomhill-BubbleFighter/](https://nexon-replay.github.io/Boomhill-BubbleFighter/) | 6,914 | 1,643 |
+| 버블파이터 | [Boomhill-BubbleFighter](https://github.com/NEXON-REPLAY/Boomhill-BubbleFighter) | [nexon-replay.github.io/Boomhill-BubbleFighter/](https://nexon-replay.github.io/Boomhill-BubbleFighter/) | 6,890 | 1,637 |
 | 버블파이터 어드벤처 | [Boomhill-BubbleFighterAdventure](https://github.com/NEXON-REPLAY/Boomhill-BubbleFighterAdventure) | [nexon-replay.github.io/Boomhill-BubbleFighterAdventure/](https://nexon-replay.github.io/Boomhill-BubbleFighterAdventure/) | 709 | 600 |
-| 에어라이더 | [Boomhill-AirRider](https://github.com/NEXON-REPLAY/Boomhill-AirRider) | [nexon-replay.github.io/Boomhill-AirRider/](https://nexon-replay.github.io/Boomhill-AirRider/) | 3,423 | 727 |
+| 에어라이더 | [Boomhill-AirRider](https://github.com/NEXON-REPLAY/Boomhill-AirRider) | [nexon-replay.github.io/Boomhill-AirRider/](https://nexon-replay.github.io/Boomhill-AirRider/) | 3,393 | 725 |
 
 ## 보기
 

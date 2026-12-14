@@ -18,8 +18,8 @@
      "title": "캐릭터"
     },
     {
-     "count": 9066,
-     "frames": 133893,
+     "count": 9062,
+     "frames": 133723,
      "id": "030_avatar",
      "title": "아바타, 이모션"
     },
@@ -36,8 +36,8 @@
      "title": "아이템"
     },
     {
-     "count": 697,
-     "frames": 7153,
+     "count": 685,
+     "frames": 7033,
      "id": "060_effect",
      "title": "효과"
     },
@@ -59,9 +59,9 @@
    "title": "크레이지아케이드",
    "title_en": "Crazy Arcade (BnB)",
    "totals": {
-    "assets": 18009,
-    "bytes": 173629705,
-    "frames": 181965
+    "assets": 17993,
+    "bytes": 173528451,
+    "frames": 181675
    },
    "repo": {
     "name": "Boomhill-BnB",
@@ -218,8 +218,8 @@
    "format": "boomhill",
    "groups": [
     {
-     "count": 2294,
-     "frames": 6018,
+     "count": 2275,
+     "frames": 5999,
      "id": "010_ui",
      "title": "UI"
     },
@@ -236,8 +236,8 @@
      "title": "상점, 아이템 아이콘"
     },
     {
-     "count": 421,
-     "frames": 422,
+     "count": 416,
+     "frames": 417,
      "id": "040_map",
      "title": "맵 미리보기, 미니맵"
     }
@@ -260,7 +260,7 @@
       "title": "무기"
      },
      {
-      "count": 393,
+      "count": 392,
       "dir": "030_item",
       "id": "3d_item",
       "title": "장비, 아이템"
@@ -278,7 +278,7 @@
       "title": "기타 오브젝트"
      },
      {
-      "count": 128,
+      "count": 123,
       "dir": "060_map",
       "id": "3d_map",
       "title": "맵"
@@ -302,15 +302,15 @@
       ],
       "3d_item": [
        {
-        "bytes": 12533653,
-        "count": 393,
+        "bytes": 12504203,
+        "count": 392,
         "name": "bubblefighter-3d-item.zip"
        }
       ],
       "3d_map": [
        {
-        "bytes": 408186275,
-        "count": 128,
+        "bytes": 407063545,
+        "count": 123,
         "name": "bubblefighter-3d-map.zip"
        }
       ],
@@ -345,16 +345,16 @@
      }
     },
     "totals": {
-     "bytes": 258471638,
-     "models": 1643
+     "bytes": 258318641,
+     "models": 1637
     }
    },
    "title": "버블파이터",
    "title_en": "BubbleFighter",
    "totals": {
-    "assets": 6914,
-    "bytes": 163094812,
-    "frames": 13072
+    "assets": 6890,
+    "bytes": 160126465,
+    "frames": 13048
    },
    "repo": {
     "name": "Boomhill-BubbleFighter",
@@ -476,8 +476,8 @@
      "title": "화면(로비, 방, 상점, 튜토리얼)"
     },
     {
-     "count": 360,
-     "frames": 360,
+     "count": 358,
+     "frames": 358,
      "id": "030_dialog",
      "title": "대화 상자"
     },
@@ -512,14 +512,14 @@
      "title": "마이룸"
     },
     {
-     "count": 581,
-     "frames": 581,
+     "count": 555,
+     "frames": 555,
      "id": "090_card",
      "title": "수집 카드, 상점, 로딩"
     },
     {
-     "count": 146,
-     "frames": 146,
+     "count": 144,
+     "frames": 144,
      "id": "100_etc",
      "title": "기타"
     }
@@ -554,7 +554,7 @@
       "title": "보스"
      },
      {
-      "count": 642,
+      "count": 640,
       "dir": "050_model",
       "id": "3d_model",
       "title": "부품, 기타 모델"
@@ -586,8 +586,8 @@
       ],
       "3d_model": [
        {
-        "bytes": 124793205,
-        "count": 642,
+        "bytes": 124755387,
+        "count": 640,
         "name": "airrider-3d-model.zip"
        }
       ],
@@ -601,16 +601,16 @@
      }
     },
     "totals": {
-     "bytes": 69083419,
-     "models": 727
+     "bytes": 69064750,
+     "models": 725
     }
    },
    "title": "에어라이더",
    "title_en": "AirRider",
    "totals": {
-    "assets": 3423,
-    "bytes": 63296763,
-    "frames": 3423
+    "assets": 3393,
+    "bytes": 62521004,
+    "frames": 3393
    },
    "repo": {
     "name": "Boomhill-AirRider",
