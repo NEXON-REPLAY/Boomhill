@@ -75,20 +75,20 @@
    "format": "boomhill",
    "groups": [
     {
-     "count": 2196,
-     "frames": 2196,
+     "count": 2195,
+     "frames": 2195,
      "id": "010_ui",
      "title": "UI"
     },
     {
-     "count": 1643,
-     "frames": 1643,
+     "count": 1621,
+     "frames": 1621,
      "id": "020_icon",
      "title": "아이콘"
     },
     {
-     "count": 835,
-     "frames": 835,
+     "count": 820,
+     "frames": 820,
      "id": "030_map",
      "title": "맵"
     },
@@ -202,9 +202,9 @@
    "title": "크레이지아케이드 BnB M",
    "title_en": "Crazy Arcade BnB M",
    "totals": {
-    "assets": 5570,
-    "bytes": 131119749,
-    "frames": 5570
+    "assets": 5532,
+    "bytes": 130644928,
+    "frames": 5532
    },
    "repo": {
     "name": "Boomhill-BnBM",
@@ -218,8 +218,8 @@
    "format": "boomhill",
    "groups": [
     {
-     "count": 2299,
-     "frames": 6023,
+     "count": 2297,
+     "frames": 6021,
      "id": "010_ui",
      "title": "UI"
     },
@@ -230,14 +230,14 @@
      "title": "인게임 HUD, 조준, 아이템"
     },
     {
-     "count": 2516,
-     "frames": 3776,
+     "count": 2456,
+     "frames": 3716,
      "id": "030_shop",
      "title": "상점, 아이템 아이콘"
     },
     {
-     "count": 429,
-     "frames": 430,
+     "count": 421,
+     "frames": 422,
      "id": "040_map",
      "title": "맵 미리보기, 미니맵"
     }
@@ -248,19 +248,19 @@
     "base": "../Boomhill-BubbleFighter/3d/",
     "categories": [
      {
-      "count": 157,
+      "count": 153,
       "dir": "010_character",
       "id": "3d_character",
       "title": "캐릭터"
      },
      {
-      "count": 963,
+      "count": 941,
       "dir": "020_weapon",
       "id": "3d_weapon",
       "title": "무기"
      },
      {
-      "count": 431,
+      "count": 406,
       "dir": "030_item",
       "id": "3d_item",
       "title": "장비, 아이템"
@@ -278,13 +278,13 @@
       "title": "기타 오브젝트"
      },
      {
-      "count": 130,
+      "count": 128,
       "dir": "060_map",
       "id": "3d_map",
       "title": "맵"
      },
      {
-      "count": 21,
+      "count": 19,
       "dir": "070_scene",
       "id": "3d_scene",
       "title": "연출 장면"
@@ -295,22 +295,22 @@
      "files": {
       "3d_character": [
        {
-        "bytes": 171050208,
-        "count": 157,
+        "bytes": 170195269,
+        "count": 153,
         "name": "bubblefighter-3d-character.zip"
        }
       ],
       "3d_item": [
        {
-        "bytes": 14619868,
-        "count": 431,
+        "bytes": 13031030,
+        "count": 406,
         "name": "bubblefighter-3d-item.zip"
        }
       ],
       "3d_map": [
        {
-        "bytes": 457688708,
-        "count": 130,
+        "bytes": 408186275,
+        "count": 128,
         "name": "bubblefighter-3d-map.zip"
        }
       ],
@@ -330,31 +330,31 @@
       ],
       "3d_scene": [
        {
-        "bytes": 60036248,
-        "count": 21,
+        "bytes": 50509327,
+        "count": 19,
         "name": "bubblefighter-3d-scene.zip"
        }
       ],
       "3d_weapon": [
        {
-        "bytes": 64465285,
-        "count": 963,
+        "bytes": 62964252,
+        "count": 941,
         "name": "bubblefighter-3d-weapon.zip"
        }
       ]
      }
     },
     "totals": {
-     "bytes": 265812379,
-     "models": 1729
+     "bytes": 259726227,
+     "models": 1674
     }
    },
    "title": "버블파이터",
    "title_en": "BubbleFighter",
    "totals": {
-    "assets": 7038,
-    "bytes": 165140857,
-    "frames": 13196
+    "assets": 6968,
+    "bytes": 163953245,
+    "frames": 13126
    },
    "repo": {
     "name": "Boomhill-BubbleFighter",
