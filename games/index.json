@@ -230,8 +230,8 @@
      "title": "인게임 HUD, 조준, 아이템"
     },
     {
-     "count": 2425,
-     "frames": 3685,
+     "count": 2423,
+     "frames": 3683,
      "id": "030_shop",
      "title": "상점, 아이템 아이콘"
     },
@@ -254,13 +254,13 @@
       "title": "캐릭터"
      },
      {
-      "count": 931,
+      "count": 930,
       "dir": "020_weapon",
       "id": "3d_weapon",
       "title": "무기"
      },
      {
-      "count": 400,
+      "count": 399,
       "dir": "030_item",
       "id": "3d_item",
       "title": "장비, 아이템"
@@ -302,8 +302,8 @@
       ],
       "3d_item": [
        {
-        "bytes": 12811662,
-        "count": 400,
+        "bytes": 12782441,
+        "count": 399,
         "name": "bubblefighter-3d-item.zip"
        }
       ],
@@ -337,24 +337,24 @@
       ],
       "3d_weapon": [
        {
-        "bytes": 62566646,
-        "count": 931,
+        "bytes": 62553844,
+        "count": 930,
         "name": "bubblefighter-3d-weapon.zip"
        }
       ]
      }
     },
     "totals": {
-     "bytes": 259015646,
-     "models": 1658
+     "bytes": 258959137,
+     "models": 1656
     }
    },
    "title": "버블파이터",
    "title_en": "BubbleFighter",
    "totals": {
-    "assets": 6937,
-    "bytes": 163452853,
-    "frames": 13095
+    "assets": 6935,
+    "bytes": 163424027,
+    "frames": 13093
    },
    "repo": {
     "name": "Boomhill-BubbleFighter",
