@@ -75,20 +75,20 @@
    "format": "boomhill",
    "groups": [
     {
-     "count": 2195,
-     "frames": 2195,
+     "count": 2192,
+     "frames": 2192,
      "id": "010_ui",
      "title": "UI"
     },
     {
-     "count": 1621,
-     "frames": 1621,
+     "count": 1539,
+     "frames": 1539,
      "id": "020_icon",
      "title": "아이콘"
     },
     {
-     "count": 820,
-     "frames": 820,
+     "count": 819,
+     "frames": 819,
      "id": "030_map",
      "title": "맵"
     },
@@ -99,8 +99,8 @@
      "title": "몬스터 모드"
     },
     {
-     "count": 477,
-     "frames": 477,
+     "count": 476,
+     "frames": 476,
      "id": "050_effect",
      "title": "효과"
     }
@@ -202,9 +202,9 @@
    "title": "크레이지아케이드 BnB M",
    "title_en": "Crazy Arcade BnB M",
    "totals": {
-    "assets": 5532,
-    "bytes": 130644928,
-    "frames": 5532
+    "assets": 5445,
+    "bytes": 130516148,
+    "frames": 5445
    },
    "repo": {
     "name": "Boomhill-BnBM",
@@ -230,8 +230,8 @@
      "title": "인게임 HUD, 조준, 아이템"
     },
     {
-     "count": 2456,
-     "frames": 3716,
+     "count": 2425,
+     "frames": 3685,
      "id": "030_shop",
      "title": "상점, 아이템 아이콘"
     },
@@ -254,13 +254,13 @@
       "title": "캐릭터"
      },
      {
-      "count": 941,
+      "count": 931,
       "dir": "020_weapon",
       "id": "3d_weapon",
       "title": "무기"
      },
      {
-      "count": 406,
+      "count": 400,
       "dir": "030_item",
       "id": "3d_item",
       "title": "장비, 아이템"
@@ -302,8 +302,8 @@
       ],
       "3d_item": [
        {
-        "bytes": 13031030,
-        "count": 406,
+        "bytes": 12811662,
+        "count": 400,
         "name": "bubblefighter-3d-item.zip"
        }
       ],
@@ -337,24 +337,24 @@
       ],
       "3d_weapon": [
        {
-        "bytes": 62964252,
-        "count": 941,
+        "bytes": 62566646,
+        "count": 931,
         "name": "bubblefighter-3d-weapon.zip"
        }
       ]
      }
     },
     "totals": {
-     "bytes": 259726227,
-     "models": 1674
+     "bytes": 259015646,
+     "models": 1658
     }
    },
    "title": "버블파이터",
    "title_en": "BubbleFighter",
    "totals": {
-    "assets": 6968,
-    "bytes": 163953245,
-    "frames": 13126
+    "assets": 6937,
+    "bytes": 163452853,
+    "frames": 13095
    },
    "repo": {
     "name": "Boomhill-BubbleFighter",
