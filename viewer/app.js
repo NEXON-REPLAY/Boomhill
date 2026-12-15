@@ -205,6 +205,9 @@
     document.body.setAttribute('data-game', game.id);
     renderTabs(game.id);
     if (state.game !== game) {
+      // 앞 게임 목록을 먼저 비운다. 남겨 두면 목록을 읽는 사이 renderMore 가 앞 게임 그림 이름에 새 게임 주소를 붙여 부른다.
+      state.assets = []; state.shown = []; state.rendered = 0;
+      $('grid').replaceChildren();
       state.game = game;
       state.group = null;
       $('gameTitle').textContent = game.title;
@@ -222,6 +225,7 @@
     const target = mcat || scat || game.groups.find((g) => g.id === gid) || game.groups[0];
     if (state.group !== target.id) {
       state.group = target.id;
+      state.assets = []; state.shown = []; state.rendered = 0;
       clearDetail();
       for (const a of $('groups').querySelectorAll('.group')) a.setAttribute('aria-current', a.dataset.id === target.id ? 'page' : 'false');
       $('grid').replaceChildren(h('p', { class: 'empty-msg', text: '목록을 읽는 중…' }));
