@@ -295,7 +295,7 @@
      "files": {
       "3d_character": [
        {
-        "bytes": 170195269,
+        "bytes": 170195741,
         "count": 153,
         "name": "bubblefighter-3d-character.zip"
        }
@@ -345,7 +345,7 @@
      }
     },
     "totals": {
-     "bytes": 258632209,
+     "bytes": 258633493,
      "models": 1637
     }
    },
