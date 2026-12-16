@@ -107,6 +107,12 @@ let step = 0;
 캐릭터 4종(부위 레이어를 이미 겹친 시트), 바닥과 블록 타일, 물풍선, 물줄기, 갇힘 물방울, 아이템 4종과 로더(`kit.js`), 그림 정보와 게임 수치(`kit.json`)가 들어 있습니다.
 [미리보기](../sample-kit/preview.html)에서 모든 그림을 볼 수 있습니다. 이용 조건은 다른 자료와 같습니다.
 
+### 게임 제작용 카탈로그(크레이지아케이드)
+
+[카탈로그](https://nexon-replay.github.io/Boomhill-BnB/catalog/README.md)는 크레이지아케이드 2D 그림을 게임에 쓸 때 필요한 정보를 JSON 과 표로 정리한 것입니다.
+캐릭터의 동작과 레이어 순서, 타일의 막힘과 부서짐과 테마, 아이템 효과, 물풍선과 몬스터와 탈것의 동작이 들어 있습니다. 샘플 키트보다 많은 캐릭터와 테마를 쓰거나 다른 엔진으로 옮길 때 쓰세요.
+[예제 게임](https://nexon-replay.github.io/Boomhill-BnB/catalog/starter.html)은 이 카탈로그만으로 만든 것입니다. 이용 조건은 다른 자료와 같습니다.
+
 ### Phaser, PixiJS
 
 두 엔진이 읽는 'JSON Hash' 아틀라스로 바꾸면 그대로 씁니다.
