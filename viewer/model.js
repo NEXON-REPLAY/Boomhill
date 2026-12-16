@@ -167,6 +167,7 @@ export default class ModelView {
     this.frameHooks = [];
     this.hiddenNodes = [];
     this.clipState = null;
+    this.measured = null; // 목록 상자가 실제와 어긋날 때 대신 쓰는 상자
     this.cleanup = null;
     this.unmounted = false;
   }
@@ -218,6 +219,7 @@ export default class ModelView {
     this.fit();
     this.buildToolbar(stats, skeleton);
     if (gltf.animations.length) this.buildTimeline(gltf, item);
+    if (this.checkHint()) this.fit();
     if (!s.running) {
       s.running = true;
       s.clock.getDelta();
@@ -276,12 +278,45 @@ export default class ModelView {
     this.s.camera.updateProjectionMatrix();
   }
 
-  // 프레이밍 상자: view.bounds 가 있으면 그것(스키닝 모델은 이 값이 정확하다), 없으면 보이는 메시 상자.
-  bounds() {
+  // 목록의 프레이밍 상자(view.bounds). 없으면 null
+  hintBox() {
     const b = this.item?.view?.bounds;
-    if (Array.isArray(b?.min) && Array.isArray(b?.max)) {
-      return new THREE.Box3(new THREE.Vector3().fromArray(b.min), new THREE.Vector3().fromArray(b.max));
-    }
+    if (!Array.isArray(b?.min) || !Array.isArray(b?.max)) return null;
+    return new THREE.Box3(new THREE.Vector3().fromArray(b.min), new THREE.Vector3().fromArray(b.max));
+  }
+
+  // 목록 상자를 처음 재생하는 동작의 실제 크기와 견준다. 크기가 두 배 넘게 다르거나 중심이 멀면 잰 상자를 쓴다.
+  // 동작 앞뒤로 크기가 달라지는 모델이 있어 네 시점을 합쳐 잰다. 바꿨으면 true
+  checkHint() {
+    const hint = this.hintBox();
+    if (!hint || (this.stats?.verts ?? 0) > PRECISE_VERTS) return false;
+    const box = new THREE.Box3();
+    const state = this.clipState;
+    if (state) {
+      const { action, clip } = state;
+      for (const t of [0, 0.25, 0.5, 0.75]) {
+        action.time = clip.duration * t;
+        this.s.mixer.update(0);
+        box.union(this.meshBox());
+      }
+      action.time = 0;
+      this.s.mixer.update(0);
+    } else box.copy(this.meshBox());
+    if (box.isEmpty()) return false;
+    const a = hint.getSize(new THREE.Vector3()).length();
+    const b = box.getSize(new THREE.Vector3()).length();
+    const off = hint.getCenter(new THREE.Vector3()).distanceTo(box.getCenter(new THREE.Vector3()));
+    if (b <= 0 || (a >= b / 2 && a <= b * 2 && off <= Math.max(a, b) / 2)) return false;
+    this.measured = box;
+    return true;
+  }
+
+  // 프레이밍 상자: 목록 상자가 맞으면 그것, 어긋나면 잰 상자, 목록 상자가 없으면 보이는 메시 상자.
+  bounds() {
+    return this.measured?.clone() ?? this.hintBox() ?? this.meshBox();
+  }
+
+  meshBox() {
     const root = this.gltf ? this.gltf.scene : this.s.root;
     // updateWorldMatrix 는 SkinnedMesh.bindMatrixInverse 를 다시 계산하지 않는다. 첫 렌더 전에 행렬을 모두 갱신한다
     root.updateWorldMatrix(true, false);
