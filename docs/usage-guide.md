@@ -113,6 +113,12 @@ let step = 0;
 캐릭터의 동작과 레이어 순서, 타일의 막힘과 부서짐과 테마, 아이템 효과, 물풍선과 몬스터와 탈것의 동작이 들어 있습니다. 샘플 키트보다 많은 캐릭터와 테마를 쓰거나 다른 엔진으로 옮길 때 쓰세요.
 [예제 게임](https://nexon-replay.github.io/Boomhill-BnB/catalog/starter.html)은 이 카탈로그만으로 만든 것입니다. 이용 조건은 다른 자료와 같습니다.
 
+### 게임 제작용 카탈로그(버블파이터)
+
+[카탈로그](https://nexon-replay.github.io/Boomhill-BubbleFighter/catalog/README.md)는 버블파이터 3D 모델을 게임에 쓸 때 필요한 정보를 JSON 과 표로 정리한 것입니다.
+캐릭터의 동작, 무기를 손에 쥐이는 법, 장신구가 붙는 자리, 맵의 출발 지점과 보이지 않는 벽이 들어 있습니다. three.js 용 로더가 함께 있어 몇 줄로 캐릭터를 움직일 수 있습니다.
+[예제 게임](https://nexon-replay.github.io/Boomhill-BubbleFighter/catalog/starter.html)은 이 카탈로그만으로 만든 3인칭 슈팅입니다. 이용 조건은 다른 자료와 같습니다.
+
 ### Phaser, PixiJS
 
 두 엔진이 읽는 'JSON Hash' 아틀라스로 바꾸면 그대로 씁니다.

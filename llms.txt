@@ -51,6 +51,7 @@
 - [기술 예시](demo.html): 아틀라스를 읽어 브라우저에서 그리는 움직이는 예
 - [샘플 키트](sample-kit/README.md): 크레이지아케이드 물풍선 게임 한 판을 만들 만큼의 그림(캐릭터 4, 타일, 물풍선, 물줄기, 아이템)을 바로 그릴 수 있게 합성하고 다시 묶은 것과 로더(kit.js), 게임 수치(kit.json). [미리보기](sample-kit/preview.html)
 - [크레이지아케이드 카탈로그](https://nexon-replay.github.io/Boomhill-BnB/catalog/README.md): 캐릭터 동작과 레이어 순서, 타일 속성과 테마, 아이템 효과, 몬스터와 탈것 동작을 정리한 JSON 과 로더(catalog.js). 먼저 [catalog.json](https://nexon-replay.github.io/Boomhill-BnB/catalog/catalog.json) 을 읽는다. 샘플 키트에 없는 캐릭터, 타일, 몬스터로 게임을 만들 때 쓴다
+- [버블파이터 카탈로그](https://nexon-replay.github.io/Boomhill-BubbleFighter/catalog/README.md): 캐릭터, 무기, 장신구, 맵의 이름과 크기, 동작, 무기와 장신구를 붙이는 자리, 출발 지점, 보이지 않는 벽을 정리한 JSON 과 three.js 로더(catalog.js). 먼저 [catalog.json](https://nexon-replay.github.io/Boomhill-BubbleFighter/catalog/catalog.json) 을 읽는다. 3D 게임을 만들 때 쓴다
 
 ### 2D 그림 찾기
 1. [games/index.json](games/index.json) 을 읽는다. `games[]` 마다 `id`(bnb, bnb-mobile, bubblefighter, bubblefighter-adventure, airrider), `title`, `base`(그 게임의 2D 폴더 주소), `groups[]`(묶음 id, 이름, 그림 수), `models`(3D 가 있으면) 가 있다.
