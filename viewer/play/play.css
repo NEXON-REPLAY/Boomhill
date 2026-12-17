@@ -1,0 +1,23 @@
+/* 미니게임 페이지(play.html) */
+.plays { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 40px 24px; }
+.plays h1 { font-family: var(--pixel); font-weight: 400; font-size: clamp(26px, 4vw, 38px); line-height: 1.3; margin: 0 0 10px; }
+.need-keys { display: none; color: var(--warn); }
+@media (hover: none) and (pointer: coarse) { .need-keys { display: block; } }
+.play-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px; margin: 28px 0; }
+.play-card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.play-card .shot { display: block; padding: 0; border: 0; border-radius: 0; background: #17191a; }
+.play-card .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.play-card .shot:focus-visible { outline-offset: -3px; }
+.play-card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.play-card h2 { font-family: var(--pixel); font-weight: 400; font-size: 20px; margin: 0; }
+.play-card p { margin: 0; color: var(--muted); }
+.play-card .go { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: auto; padding-top: 8px; }
+.play-card .go button { padding: 9px 20px; }
+.player { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; background: var(--ink); }
+.player-bar { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--line); }
+.player-bar b { font-family: var(--pixel); font-weight: 400; white-space: nowrap; }
+.player-bar span { color: var(--muted); flex: 1; min-width: 0; }
+.player-bar a { text-decoration: none; white-space: nowrap; }
+.player-bar button { white-space: nowrap; }
+.player iframe { flex: 1; width: 100%; border: 0; min-height: 0; }
+@media (max-width: 640px) { .player-bar span { display: none; } .player-bar b { flex: 1; } }

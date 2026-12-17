@@ -193,7 +193,7 @@
   function renderTabs(active) {
     $('tabs').replaceChildren(...state.site.games.filter((g) => !g.pending).map((g) => h('a', {
       class: 'tab', href: '#/g/' + enc(g.id), 'aria-current': g.id === active ? 'page' : null, 'data-game': g.id,
-    }, g.title)), h('a', { class: 'tab', href: 'lore/' }, '통합세계관'));   // 게임 탭 뒤에 통합세계관(viewer/gnb.js 와 같은 꼴)
+    }, g.title)), h('a', { class: 'tab', href: 'lore/' }, '통합세계관'), h('a', { class: 'tab', href: 'play.html' }, '미니게임'));   // 게임 탭 뒤에 통합세계관, 미니게임(viewer/gnb.js 와 같은 꼴)
     // 탭 줄이 가로로 밀리는 좁은 화면에서 고른 게임 탭이 화면 밖에 남지 않게
     $('tabs').querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미니게임 | Boomhill Open Assets</title>
+<meta name="description" content="붐힐 공개 에셋으로 만든 예제 게임을 브라우저에서 바로 해 봅니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.5' fill='%2358c4ff' stroke='%23fff' stroke-width='1.5'/%3E%3Ccircle cx='5.8' cy='5.6' r='1.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="viewer/app.css">
+<link rel="stylesheet" href="viewer/play/play.css">
+</head>
+<body>
+<header class="bar" data-current="play">
+  <a class="brand" href="index.html#/"><span class="mark" aria-hidden="true"></span><span class="brand-text"><b>Boomhill</b> Open Assets</span></a>
+  <nav class="tabs" aria-label="게임"></nav>
+  <nav class="links" aria-label="안내"><a href="guide.html">자료 안내</a><a href="demo.html">기술 예시</a><a href="terms.html">이용 조건</a></nav>
+</header>
+<div class="warn-bar" role="note"><b>경고</b><span>Lab Track 참가 승인을 받은 창작자만 이용할 수 있습니다. 승인받지 않은 사내 제작, 학습, 연구, 상업 등 모든 이용을 제한합니다.</span></div>
+<main class="plays">
+  <h1>미니게임</h1>
+  <p class="lede">이곳의 에셋으로 만든 예제 게임입니다. 설치 없이 바로 해 볼 수 있습니다.</p>
+  <p class="need-keys">키보드로 하는 게임입니다. 키보드가 있는 PC에서 열어 주세요.</p>
+  <div id="plays" class="play-list"><p class="lede">불러오는 중입니다.</p></div>
+</main>
+<div id="player" class="player" role="dialog" aria-modal="true" aria-labelledby="playTitle" hidden>
+  <div class="player-bar">
+    <b id="playTitle"></b><span id="playKeys"></span>
+    <a id="playNew" class="file ghost" target="_blank" rel="noopener">새 창</a>
+    <button id="playClose" type="button">닫기</button>
+  </div>
+  <iframe id="playFrame" title="게임 화면" allow="fullscreen"></iframe>
+</div>
+<footer class="foot"><span>이용 조건은 <a href="terms.html#license">LICENSE</a> 와 <a href="terms.html#notice">NOTICE</a> 를 따릅니다.</span></footer>
+<script src="viewer/gnb.js"></script>
+<script src="viewer/play/play.js"></script>
+</body>
+</html>

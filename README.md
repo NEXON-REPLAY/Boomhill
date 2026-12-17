@@ -31,6 +31,7 @@
 |---|---|
 | `index.html` | 뷰어: 다섯 게임의 2D 그림(프레임, 재생, 내려받기)과 3D 모델(돌려 보기, 동작 재생)을 한 화면에서 |
 | `lore/` | 세계관: REPLAY-Boomhill 이 정리한 다오와 배찌 통합 세계관(붐힐마을, 인물과 관계, 이야기) |
+| `play.html` | 미니게임: 이 에셋으로 만든 예제 게임을 바로 해 보는 화면 |
 | `guide.html` | 자료 안내(원문 `docs/usage-guide.md`) |
 | `demo.html` | 기술 예시: 버튼 스프라이트, 프레임 넘기기, 엔진용 아틀라스 변환 |
 
@@ -41,7 +42,7 @@ GitHub Pages 의 저장소 사이트는 모두 같은 주소(`nexon-replay.githu
 
 ```
 허브(이 저장소)
-├─ index.html, guide.html, demo.html
+├─ index.html, play.html, guide.html, demo.html
 ├─ games/index.json              게임 목록(게임마다 사이트 주소, 묶음, 합계)
 ├─ lore/                         세계관 페이지(index.html, lore.js, lore.css), 데이터 lore.json, 인물 얼굴 faces/
 ├─ docs/                         자료 안내, 파일 형식

@@ -67,8 +67,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, .cell:focus-visible 
 .tab[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
 .tab .n { opacity: .7; margin-left: 6px; font-size: 11px; }
 .tab { white-space: nowrap; }
+@media (max-width: 1440px) { .bar { gap: 12px; } .tabs { gap: 0; } .tab { padding: 6px 9px; } .links { gap: 11px; } }
 /* 게임 탭이 한 줄에 다 들어가지 않으면 탭을 둘째 줄로 내리고 가로로 밀어 본다(이름이 여러 줄로 깨지지 않게) */
-@media (max-width: 1100px) {
+@media (max-width: 1230px) {
   .bar { flex-wrap: wrap; row-gap: 6px; }
   .tabs { order: 3; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
